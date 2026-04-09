@@ -8,3 +8,61 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface ErrorResponse {
+  error: string;
+}
+
+export interface Document {
+  id: number;
+  businessName: string;
+  businessType: string;
+  documentType: string;
+  jurisdictions: string;
+  content: string;
+  dataTypes: string;
+  thirdPartyServices: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateDocumentBody {
+  businessName: string;
+  businessType: string;
+  documentType: string;
+  jurisdictions: string;
+  content: string;
+  dataTypes: string;
+  thirdPartyServices: string;
+}
+
+export interface GenerateDocumentBody {
+  businessName: string;
+  businessType: string;
+  documentType: string;
+  jurisdictions: string[];
+  dataTypes: string[];
+  thirdPartyServices: string[];
+  operatingLocations: string[];
+  /** @nullable */
+  additionalContext?: string | null;
+}
+
+export interface GeneratedDocumentResult {
+  content: string;
+  documentType: string;
+  appliedJurisdictions: string[];
+  disclaimerNote: string;
+}
+
+export interface CountByLabel {
+  label: string;
+  count: number;
+}
+
+export interface DocumentStats {
+  total: number;
+  byDocumentType: CountByLabel[];
+  byBusinessType: CountByLabel[];
+  recentDocuments: Document[];
+}

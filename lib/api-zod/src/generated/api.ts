@@ -14,3 +14,114 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary List all generated documents
+ */
+export const ListDocumentsResponseItem = zod.object({
+  id: zod.number(),
+  businessName: zod.string(),
+  businessType: zod.string(),
+  documentType: zod.string(),
+  jurisdictions: zod.string(),
+  content: zod.string(),
+  dataTypes: zod.string(),
+  thirdPartyServices: zod.string(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+export const ListDocumentsResponse = zod.array(ListDocumentsResponseItem);
+
+/**
+ * @summary Create a new document record
+ */
+export const CreateDocumentBody = zod.object({
+  businessName: zod.string(),
+  businessType: zod.string(),
+  documentType: zod.string(),
+  jurisdictions: zod.string(),
+  content: zod.string(),
+  dataTypes: zod.string(),
+  thirdPartyServices: zod.string(),
+});
+
+/**
+ * @summary Get a single document
+ */
+export const GetDocumentParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetDocumentResponse = zod.object({
+  id: zod.number(),
+  businessName: zod.string(),
+  businessType: zod.string(),
+  documentType: zod.string(),
+  jurisdictions: zod.string(),
+  content: zod.string(),
+  dataTypes: zod.string(),
+  thirdPartyServices: zod.string(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+
+/**
+ * @summary Delete a document
+ */
+export const DeleteDocumentParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary Get document statistics summary
+ */
+export const GetDocumentStatsResponse = zod.object({
+  total: zod.number(),
+  byDocumentType: zod.array(
+    zod.object({
+      label: zod.string(),
+      count: zod.number(),
+    }),
+  ),
+  byBusinessType: zod.array(
+    zod.object({
+      label: zod.string(),
+      count: zod.number(),
+    }),
+  ),
+  recentDocuments: zod.array(
+    zod.object({
+      id: zod.number(),
+      businessName: zod.string(),
+      businessType: zod.string(),
+      documentType: zod.string(),
+      jurisdictions: zod.string(),
+      content: zod.string(),
+      dataTypes: zod.string(),
+      thirdPartyServices: zod.string(),
+      createdAt: zod.string(),
+      updatedAt: zod.string(),
+    }),
+  ),
+});
+
+/**
+ * @summary Generate a legal document using AI
+ */
+export const GenerateDocumentBody = zod.object({
+  businessName: zod.string(),
+  businessType: zod.string(),
+  documentType: zod.string(),
+  jurisdictions: zod.array(zod.string()),
+  dataTypes: zod.array(zod.string()),
+  thirdPartyServices: zod.array(zod.string()),
+  operatingLocations: zod.array(zod.string()),
+  additionalContext: zod.string().nullish(),
+});
+
+export const GenerateDocumentResponse = zod.object({
+  content: zod.string(),
+  documentType: zod.string(),
+  appliedJurisdictions: zod.array(zod.string()),
+  disclaimerNote: zod.string(),
+});

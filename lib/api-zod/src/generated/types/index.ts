@@ -6,4 +6,11 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./countByLabel";
+export * from "./createDocumentBody";
+export * from "./document";
+export * from "./documentStats";
+export * from "./errorResponse";
+export * from "./generatedDocumentResult";
+export * from "./generateDocumentBody";
 export * from "./healthStatus";
